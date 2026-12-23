@@ -35,7 +35,151 @@ sources:
                   values: [0, 1]
                   quote: false
       - name: raw_airports
+        columns:
+          - name: id
+            data_tests:
+            - not_null
+            - unique
+          - name: ident
+            data_tests:
+            - not_null
+            - unique
+          - name: type
+            data_tests:
+            - not_null
+            - accepted_values:
+                arguments:
+                  values: ['heliport','small_airport', 'closed', 'seaplane_base', 'medium_airport', 'balloonport', 'large_airport']
+          - name: name
+            data_tests:
+            - not_null
+          - name: latitude_deg
+            data_tests:
+            - not_null
+          - name: longitude_deg
+            data_tests:
+            - not_null
+          - name: continent
+            data_tests:
+            - not_null
+            - accepted_values:
+                arguments:
+                  values: "{{ var('valid_continents') }}"
+          - name: iso_country
+            data_tests:
+            - not_null
+            - relationships:
+                arguments:
+                  to: source('raw_airstats', 'raw_countries')
+                  field: code
+          - name: iso_region
+            data_tests:
+            - not_null
+            - relationships:
+                config: # There are two values exists in Airports but not in Regions (CF-VR) 2 Rows!
+                  severity: warn
+                arguments:
+                  to: source('raw_airstats', 'raw_regions')
+                  field: code
+          - name: scheduled_service
+            data_tests:
+            - not_null
+            - accepted_values:
+                arguments:
+                  values: ['yes','no']
+
       - name: raw_airport_comments
+        columns:
+          - name: id
+            data_tests:
+            - not_null
+            - unique
+          - name: ' "airportRef"'
+            quote: true
+            data_tests:
+            - not_null
+            - relationships:
+                arguments:
+                  to: source('raw_airstats','raw_airports')
+                  field: id
+          - name: ' "airportIdent"'
+            quote: true
+            data_tests:
+            - not_null
+          - name: ' "date"'
+            quote: true 
+            data_tests:
+            - not_null
+
       - name: raw_regions
+        columns:
+          - name: id
+            data_tests:
+            - unique
+            - not_null
+          - name: code
+            data_tests:
+            - unique
+            - not_null
+          - name: local_code
+            data_tests:
+            - not_null
+          - name: name
+            data_tests:
+            - not_null
+          - name: continent
+            data_tests:
+            - not_null
+            - accepted_values:
+                arguments:
+                values: "{{ var('valid_continents')}}"
+          - name: iso_country
+            data_tests:
+            - not_null
+            - relationships:
+                arguments:
+                  to: source('raw_airstats','raw_countries')
+                  field: code
+
       - name: raw_countries
+        columns:
+        - name: id
+          data_tests:
+          - not_null
+          - unique
+        - name: code
+          data_tests:
+          - unique
+          - not_null
+        - name: name 
+          data_tests:
+          - not_null
+        - name: continent
+          data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: "{{var('valid_continents')}}"
+
       - name: raw_airport_frequencies
+        columns: 
+        - name: id
+          data_tests:
+          - not_null
+          - unique
+        - name: airport_ref
+          data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('raw_airstats','raw_airports')
+                field: id
+        - name: airport_ident
+          data_tests:
+          - not_null
+        - name: type
+          data_tests:
+          - not_null
+        - name: frequency_mhz
+          data_tests:
+          - not_null

@@ -24,6 +24,7 @@ clean-targets:         # directories to be removed by `dbt clean`
 
 vars:
   record_source_ourairports: 'OurAirports'
+  valid_continents: ['AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA']
 
 
 models:
