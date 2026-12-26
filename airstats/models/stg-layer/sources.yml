@@ -132,7 +132,7 @@ sources:
             - not_null
             - accepted_values:
                 arguments:
-                values: "{{ var('valid_continents')}}"
+                  values: "{{ var('valid_continents')}}"
           - name: iso_country
             data_tests:
             - not_null
