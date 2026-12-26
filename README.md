@@ -69,4 +69,24 @@ No partial dependencies apply to the current raw tables because every table uses
 #### 6. Choose the Appropriate Design
 The goal of this project is analytical reporting (Data Warehouse). Therefore, the project uses a two-layer architecture:  
 -  **Integration Layer (Data Vault)**: Separates business keys (Hubs), relationships (Links), and descriptive attributes (Satellites)  
--  **Reporting Layer (Star Schema)**: Models the data into Fact and Dimension tables optimized for BI dashboards and analytical queries.  
+-  **Reporting Layer (Star Schema)**: Models the data into Fact and Dimension tables optimized for BI dashboards and analytical queries.
+
+----
+### Data Vault Design
+
+
+![Raw ERD](docs/Data_Valut_Design.png)
+
+
+**NOTE**  
+
+- SAT_airport_comment_details: There will be 1 SAT, I could make 2 SATs, one for all features and the other one just for the comments body. Still, the table has 16466 rows, and the comments has MIN chars length 1 and MAX char lengths 14810. This is small, and there is no need to create another SAT for the comments body. In the future, if this table becomes larger then we can make another SAT for comments body to reduce redundancy and the load on the pipeline.  
+
+
+- We will use this approach LINK_airport_country + LINK_airport_region instead of airport -> region -> country, as we noticed in data exploration there are two rwos in airport table that  refer to region that doesn't exsist in region table `iso_region = 'CF-VR'`, still the country is valid and we have it in country table `iso_country = 'CF'`, so if we link the realtions airport -> region -> country then we are going to lose these 2 rows during JOIN or their country will be NULL eventhouh it is 'CF'  
+**Raw Vault Principle: Do not hide quality issues, instead, record them exactly as they are!**  
+
+
+- For Airports table I decided to create one SAT for it. However, if in the future one column is  regulery chaning from the srourcse then we have to create another SAT  for it. So, for now we go with one SAT to avoid over engineering and our data is slowly changing reference. There is no column that changes every hour or day to the extent that it would justify isolating it on its own SAT  
+
+- I considered that the airport's region and country are not changing. If they are changing I need to remove the unique from HK_airport_ID in LINK_Airport_Region & LINK_Airport_Country and create effectivity satellite to track the active link   
