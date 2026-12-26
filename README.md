@@ -1,7 +1,9 @@
 # Project Overview 
 
 The project is built on the OurAirports dataset using Databricks and dbt (Medallion Architecture), with an incremental-ready pipeline design. 
-The goal of this project is to transform rawd ata into clean, tested, and analytics-ready dimensional models suitable for BI reporting, while keeping updates efficient and idempotent as new data arrives.
+The goal of this project is to transform rawd ata into clean, tested, and analytics-ready dimensional models suitable for BI reporting, while keeping updates efficient and idempotent as new data arrives. 
+According to OurAirports, the data is updated daily (nightly updates), but it is not clear which time zone this refers to.
+Updating the data daily does not mean that all data information is verified on a daily basis. The data relies on contributions from the community, and OurAirports states that it does not guarantee its accuracy.
 
 ---
 
