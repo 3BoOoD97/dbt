@@ -77,7 +77,7 @@ The goal of this project is analytical reporting (Data Warehouse). Therefore, th
 ### Data Vault Design
 
 
-![Raw ERD](docs/Data_Valut_Design.png)
+![Raw ERD](docs/Data_Valut_Model.png)
 
 
 **NOTE**  
