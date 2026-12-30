@@ -33,5 +33,12 @@ models:
       +tags: [stage]
       +materialized: ephemeral
       +schema: stage
+    dv-layer:
+      HUBS:
+        +tags: [dv_hubs]
+        +materialized: incremental
+      LINKS:
+        +tags: [dv_links]
+        +materialized: incremental
 flags:
   require_generic_test_arguments_property: true
