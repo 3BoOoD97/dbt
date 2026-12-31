@@ -40,5 +40,8 @@ models:
       LINKS:
         +tags: [dv_links]
         +materialized: incremental
+      SATS:
+        +tags: [dv_sats]
+        +materialized: incremental
 flags:
   require_generic_test_arguments_property: true
