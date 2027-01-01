@@ -4,6 +4,7 @@ WITH raw_airport_comments AS (
 
 SELECT 
     id AS comment_id,
+    ` "threadRef"` AS thread_ref,
     UPPER(TRIM(CAST(` "airportIdent"` AS STRING))) AS airport_ident,
     ` "date"` AS comment_date, 
     NULLIF(TRIM(` "memberNickname"`), '') AS member_nickname,

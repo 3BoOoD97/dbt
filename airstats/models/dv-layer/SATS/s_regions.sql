@@ -41,7 +41,7 @@ WHERE NOT EXISTS (
         FROM {{ this }}
         QUALIFY ROW_NUMBER() OVER (
             PARTITION BY HK_region_ID
-            ORDER BY load_date DESC
+            ORDER BY load_date DESC, record_source desc
         ) = 1
     ) AS t
     WHERE t.HK_region_ID = src.HK_region_ID

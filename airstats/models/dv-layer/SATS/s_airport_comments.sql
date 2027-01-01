@@ -1,7 +1,7 @@
 WITH stg AS (
     SELECT 
     comment_id,
-    airport_ident,
+    thread_ref,
     comment_date,
     member_nickname,
     subject,
@@ -19,7 +19,8 @@ WITH stg AS (
 src AS (
     SELECT 
     {{ hash_key(['comment_id'])}} AS HK_comment_ID,
-    {{ hash_key(['comment_date', 'member_nickname', 'subject', 'body']) }} AS HASH_DIFF,
+    {{ hash_key(['thread_ref','comment_date', 'member_nickname', 'subject', 'body']) }} AS HASH_DIFF,
+    thread_ref,
     comment_date,
     member_nickname,
     subject,

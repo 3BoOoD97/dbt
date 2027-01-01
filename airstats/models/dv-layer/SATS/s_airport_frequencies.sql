@@ -1,8 +1,6 @@
 WITH stg AS (
     SELECT 
     frequency_id,
-    airport_ref,
-    airport_ident,
     frequency_type,
     description,
     frequency_mhz,
@@ -18,11 +16,8 @@ WITH stg AS (
 
 src AS (
     SELECT 
-    {{hash_key(['frequency_id'])}} AS HK_Frequency_ID,
-    {{ hash_key(['airport_ref', 'airport_ident', 'frequency_type', 'description', 'frequency_mhz']) }} AS HASH_DIFF,
-      airport_ref,
-    airport_ident,
-    frequency_type,
+    {{hash_key(['frequency_id'])}} AS HK_frequency_ID,
+{{ hash_key(['frequency_type', 'description', 'frequency_mhz']) }} AS HASH_DIFF,    frequency_type,
     description,
     frequency_mhz,
     load_date,
